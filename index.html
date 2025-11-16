@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>OrbTap – Do some OT, but NOT at work.</title>
+
+  <!-- PWA LINKS (Needed for step B) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a1a">
+
+  <style>
+    :root {
+      --bg: #050716;
+      --fg: #f5f6fa;
+      --muted: #a5b1c2;
+      --accent: #6c5ce7;
+      --gold: #f4c173;
+      --card: #0d1020;
+      --border: rgba(255,255,255,0.06);
+
+      /* orbs */
+      --orb-void: radial-gradient(circle at 30% 30%, #7f5dff, #050219 60%, #000);
+      --orb-eternal: radial-gradient(circle at 30% 30%, #fff7d6, #f4c173 60%, #8f6832);
+      --orb-forbidden: radial-gradient(circle at 30% 30%, #ff8efb, #c338ff 60%, #24001f);
+      --orb-fractured: radial-gradient(circle at 30% 30%, #ff6b6b, #2d3436 65%, #000);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding-bottom: 92px; /* room for bottom nav */
+      line-height: 1.5;
+    }
+
+    .page { padding: 16px; }
+
+    /* LOGO */
+    .logo-row {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:20px;
+    }
+    .logo-orb {
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #a29bfe, #6c5ce7 60%, #1e1b4b);
+      box-shadow:0 0 18px rgba(108,92,231,0.7);
+    }
+    .logo-text {
+      font-size:1.55rem;
+      font-weight:800;
+      letter-spacing:0.03em;
+      background: linear-gradient(120deg, #6c5ce7, #4b7bec, #f4c173);
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    /* HERO */
+    .hero h1 {
+      font-size:1.9rem;
+      margin-bottom:8px;
+    }
+    .hero p {
+      color: var(--muted);
+      margin-bottom:12px;
+      font-size:0.95rem;
+    }
+
+    .btn {
+      display:inline-block;
+      background: var(--accent);
+      padding:10px 16px;
+      border-radius:12px;
+      font-weight:600;
+      margin-bottom:14px;
+      color:#fff;
+      text-align:center;
+    }
+
+    /* ORB CARDS */
+    .orb-grid {
+      display:grid;
+      gap:14px;
+      margin-top:16px;
+    }
+    .orb-card {
+      background:var(--card);
+      padding:14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .orb-icon {
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      flex-shrink:0;
+    }
+    .void { background:var(--orb-void); box-shadow:0 0 14px #7f5dff; }
+    .eternal { background:var(--orb-eternal); box-shadow:0 0 14px #f4c173; }
+    .forbidden { background:var(--orb-forbidden); box-shadow:0 0 14px #c338ff; }
+    .fractured { background:var(--orb-fractured); box-shadow:0 0 14px #ff6b6b; }
+
+    .orb-title {
+      font-weight:700;
+      margin-bottom:4px;
+      font-size:0.92rem;
+    }
+    .orb-desc {
+      color:var(--muted);
+      font-size:0.82rem;
+    }
+
+    /* BOTTOM NAV (APP STYLE) */
+    .bottom-nav {
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
+      background:#0a0a1a;
+      border-top:1px solid var(--border);
+      padding:10px 0;
+      display:flex;
+      justify-content:space-around;
+      z-index:999;
+    }
+    .nav-btn {
+      color:var(--muted);
+      font-size:0.8rem;
+      text-align:center;
+    }
+    .nav-btn.active { color:var(--accent); }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="logo-row">
+      <div class="logo-orb"></div>
+      <div class="logo-text">OrbTap</div>
+    </div>
+
+    <section class="hero">
+      <h1>Do some OT, but NOT at work.</h1>
+      <p>OT = Orb Tasks, Orb Time, OrbTap. Earn rewards by completing missions, hunting orbs, and tapping perks.</p>
+      <a class="btn" href="#">Start OT Tasks</a>
+      <a class="btn" style="background:#4b7bec" href="#">Open Orb Vault</a>
+    </section>
+
+    <!-- ORB SECTION -->
+    <section>
+      <h2 style="font-size:1.2rem; margin-bottom:10px;">Featured Orbs</h2>
+
+      <div class="orb-grid">
+
+        <div class="orb-card">
+          <div class="orb-icon void"></div>
+          <div>
+            <div class="orb-title">VOID ORB (Supreme)</div>
+            <div class="orb-desc">Voids the price of one big purchase.</div>
+          </div>
+        </div>
+
+        <div class="orb-card">
+          <div class="orb-icon eternal"></div>
+          <div>
+            <div class="orb-title">ETERNAL ORB (Legendary)</div>
+            <div class="orb-desc">Earn premium gift cards from long OT streaks.</div>
+          </div>
+        </div>
+
+        <div class="orb-card">
+          <div class="orb-icon forbidden"></div>
+          <div>
+            <div class="orb-title">FORBIDDEN ORB (Dark Legendary)</div>
+            <div class="orb-desc">Break the rules: double, reroll, steal, or auto-complete.</div>
+          </div>
+        </div>
+
+        <div class="orb-card">
+          <div class="orb-icon fractured"></div>
+          <div>
+            <div class="orb-title">FRACTURED ORB</div>
+            <div class="orb-desc">Earned from failing OT tasks. Fuse to redeem rarities.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Bottom Navigation (App Style) -->
+  <div class="bottom-nav">
+    <div class="nav-btn active">Home</div>
+    <div class="nav-btn">Missions</div>
+    <div class="nav-btn">Map</div>
+    <div class="nav-btn">Vault</div>
+    <div class="nav-btn">Profile</div>
+  </div>
+
+</body>
+</html>
